@@ -12,3 +12,4 @@ Requirements:
 - Include a test runner cell for `T1`–`T8` (2027 dates, fresh `thread_id` per test, `clear_store` before `T1`, `show_store` after each test, runtime restart between `T5` and `T6`, and `dan` in `T8`).
 Final fixes summary:
 The notebook explicitly saves and removes permanent family dietary rules, normalizes meal sources for recipe-list dishes, and filters recommendations to safe recipes not eaten in the previous seven days. It retains retry/fallback for recipes.json and isolates Dan's T8 store.
+T5 fix: on 2027-03-05, log yesterday's stir-fry as 2027-03-04 and exclude it for seven days; store recipe-matched meal names canonically.

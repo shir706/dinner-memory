@@ -53,3 +53,4 @@
 
 ## Implementation note
 The notebook saves and removes permanent rules in the hot path, normalizes recipe-backed meal sources to recipe_list, and recommends only family-safe recipes not eaten in the prior seven days.
+T5 fix: yesterday on 2027-03-05 is 2027-03-04, so the stir-fry is excluded for seven days; matched recipe meal names are stored canonically.
