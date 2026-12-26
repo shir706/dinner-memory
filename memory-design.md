@@ -50,10 +50,6 @@
 - **Rejected approach:** Storing dietary rules as a single free-text list with random UUID keys (like the Brightloop `facts` collection in class).
 - **What would go wrong:** Duplicates and contradictions would accumulate (e.g., keeping both "Adam is allergic to nuts" and "Adam is no longer allergic to nuts"), making reliable deletion and automatic deterministic filtering inside the Python recipe tool error-prone and dangerous for allergies.
 
-## Implementation update
-- Permanent family allergies and dislikes are saved through `save_dietary_rule` as soon as the user states them, including on the first turn. Existing authoritative memory does not replace that write when the user gives a new or reaffirmed rule.
-- `log_meal` normalizes a meal source to `recipe_list` when its dish name matches a `recipes.json` entry case-insensitively, even if the tool was initially called with `source="other"`. Meals outside the recipe file keep `source="other"`.
 
-## Candidate enforcement update
-- The `suggest_recipes` tool returns `candidates` only from `recipes.json` after applying permanent dietary rules and the seven-day meal-history exclusion. The assistant must not recommend any `excluded_recent_meals` entry or any dish absent from `candidates`.
-- For T5, the Tomato Pasta and Vegetable Stir-Fry are in the recent meal history, so the eligible 20-minute suggestion is Cheese Omelette under the family's saved restrictions.
+## Implementation note
+The notebook saves and removes permanent rules in the hot path, normalizes recipe-backed meal sources to recipe_list, and recommends only family-safe recipes not eaten in the prior seven days.
