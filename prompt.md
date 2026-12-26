@@ -11,3 +11,10 @@ Update `dinner_memory.ipynb` to match the homework spec (`AI_Agents_Homework_Din
    - T8 (2027-03-08, dan): "Do we have any allergies at home?"
 3. Call `show_store` after every test (including T1) and use fresh `thread_id`s per run.
 4. Save this prompt to `prompt.md` and check that `memory-design.md` documents the namespaces, keys, fields, save/read timing, deletions, rejected alternative, and 3 non-saved items.
+
+Fix request (2026-12-26):
+In `dinner_memory.ipynb`, fix these issues while keeping PostgresStore/PostgresSaver, RLS, dinner_homework schema, and T1-T8 prompts intact:
+1. Add retry/backoff and a fallback in the recipes.json download block so a temporary GitHub HTTP 503 does not fail the setup cell.
+2. In the T6-T8 runner cell, clear `dan` store entries right before T8 (or verify clean isolation) so leftover test data does not pollute T8.
+3. Print store rules explicitly after T1 so Adam's allergy and Tom's dislike are visible in output, and keep log_meal source consistent with recipes.json.
+4. Append this fix prompt to prompt.md and update memory-design.md if any behavior changed.
